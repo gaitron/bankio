@@ -1,0 +1,12 @@
+# IntelliJ
+.idea/
+**/.idea/
+
+# Maven
+**/target/
+
+# Banco H2
+backend/data/
+
+# Arquivos do IntelliJ
+*.iml

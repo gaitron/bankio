@@ -24,14 +24,15 @@ public class User {
     private LocalDate dateOfBirth;
     @Setter
     @Getter
+    @Column(nullable = false, unique = true)
     private String email;
     @Setter
     @Getter
+    @Column(nullable = false, unique = true)
     private String cpf;
     @Setter
     @Getter
     private String password;
-
     @Getter
-    private LocalDateTime createdAt;
+    private LocalDateTime createdAt = LocalDateTime.now();
 }
