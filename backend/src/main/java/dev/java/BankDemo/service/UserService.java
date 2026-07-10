@@ -69,7 +69,7 @@ public class UserService {
 
         if (!user.getPassword().equals(loginRequest.getPassword())) throw new RuntimeException("Senha incorreta");
 
-        return jwtService.generateToken(user.getEmail());
+        return jwtService.generateToken(user.getCpf());
     }
 
     public User getMe(String authentication) {
@@ -77,8 +77,12 @@ public class UserService {
 
         String cpf = jwtService.getUserFromToken(token);
 
-        System.out.println("cpf: " + cpf);
+        System.out.println(cpf);
 
-        return userRepository.findByCpf(cpf);
+        User user = userRepository.findByCpf(cpf);
+
+        System.out.println(user);
+
+        return user;
     }
 }
